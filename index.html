@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro de Usuário</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header>
+      <div class="logo-mark">U</div>
+      <div>
+        <h1>UserHub</h1>
+        <p>Plataforma de cadastro</p>
+      </div>
+    </header>
+
+    <!-- ── Main ───────────────────────────────────────────── -->
+    <main>
+      <div class="card">
+        <div class="card-header">
+          <h2>Crie sua <em>conta</em></h2>
+          <p>
+            Preencha os dados abaixo para concluir seu cadastro. Campos com
+            <span style="color: var(--accent-2)">*</span> são obrigatórios.
+          </p>
+        </div>
+
+        <div class="card-body">
+          <form id="registerForm" novalidate>
+            <!-- ── Dados Pessoais ────────────────────────────── -->
+            <div class="form-section">
+              <span class="section-title">Dados Pessoais</span>
+
+              <div class="grid-2">
+                <!-- text -->
+                <div class="field" id="field-name">
+                  <label for="name"
+                    >Nome completo<span class="required-star">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Ex.: Maria Silva"
+                    autocomplete="name"
+                  />
+                  <span class="field-error" id="err-name"
+                    >&#9888; Informe seu nome completo.</span
+                  >
+                </div>
+
+                <!-- number -->
+                <div class="field" id="field-age">
+                  <label for="age"
+                    >Idade<span class="required-star">*</span></label
+                  >
+                  <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    placeholder="Ex.: 25"
+                    min="1"
+                    max="120"
+                  />
+                  <span class="field-error" id="err-age"
+                    >&#9888; Informe uma idade válida (1–120).</span
+                  >
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <!-- email -->
+                <div class="field" id="field-email">
+                  <label for="email"
+                    >E-mail<span class="required-star">*</span></label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="usuario@exemplo.com"
+                    autocomplete="email"
+                  />
+                  <span class="field-error" id="err-email"
+                    >&#9888; Informe um e-mail válido.</span
+                  >
+                </div>
+
+                <!-- date -->
+                <div class="field" id="field-birthdate">
+                  <label for="birthdate"
+                    >Data de nascimento<span class="required-star"
+                      >*</span
+                    ></label
+                  >
+                  <input type="date" id="birthdate" name="birthdate" />
+                  <span class="field-error" id="err-birthdate"
+                    >&#9888; Informe sua data de nascimento.</span
+                  >
+                </div>
+              </div>
+
+              <!-- select -->
+              <div class="field" id="field-country">
+                <label for="country"
+                  >País<span class="required-star">*</span></label
+                >
+                <select id="country" name="country">
+                  <option value="">Selecione seu país…</option>
+                  <option value="BR">Brasil</option>
+                  <option value="PT">Portugal</option>
+                  <option value="US">Estados Unidos</option>
+                  <option value="AR">Argentina</option>
+                  <option value="other">Outro</option>
+                </select>
+                <span class="field-error" id="err-country"
+                  >&#9888; Selecione seu país.</span
+                >
+              </div>
+            </div>
+
+            <!-- ── Gênero ──────────────────────────────────── -->
+            <div class="form-section">
+              <span class="section-title">Gênero</span>
+
+              <div class="field" id="field-gender">
+                <div class="radio-group" role="group" aria-label="Gênero">
+                  <label class="radio-option">
+                    <input type="radio" name="gender" value="male" /> Masculino
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="gender" value="female" /> Feminino
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="gender" value="nonbinary" />
+                    Não-binário
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="gender" value="no-answer" />
+                    Prefiro não informar
+                  </label>
+                </div>
+                <span class="field-error" id="err-gender"
+                  >&#9888; Selecione uma opção de gênero.</span
+                >
+              </div>
+            </div>
+
+            <!-- ── Segurança ───────────────────────────────── -->
+            <div class="form-section">
+              <span class="section-title">Segurança</span>
+
+              <!-- password -->
+              <div class="field" id="field-password">
+                <label for="password"
+                  >Senha<span class="required-star">*</span></label
+                >
+                <div class="password-wrapper">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Mínimo 8 caracteres"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pass"
+                    aria-label="Mostrar senha"
+                    onclick="togglePassword('password', this)"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <span class="field-error" id="err-password"
+                  >&#9888; A senha deve ter pelo menos 8 caracteres.</span
+                >
+              </div>
+
+              <!-- confirm password -->
+              <div class="field" id="field-confirm">
+                <label for="confirm"
+                  >Confirmar senha<span class="required-star">*</span></label
+                >
+                <div class="password-wrapper">
+                  <input
+                    type="password"
+                    id="confirm"
+                    name="confirm"
+                    placeholder="Repita a senha"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pass"
+                    aria-label="Mostrar senha"
+                    onclick="togglePassword('confirm', this)"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <span class="field-error" id="err-confirm"
+                  >&#9888; As senhas não coincidem.</span
+                >
+              </div>
+            </div>
+
+            <!-- ── Sobre você ──────────────────────────────── -->
+            <div class="form-section">
+              <span class="section-title">Sobre você</span>
+
+              <!-- textarea -->
+              <div class="field" id="field-bio">
+                <label for="bio">Breve apresentação</label>
+                <textarea
+                  id="bio"
+                  name="bio"
+                  placeholder="Conte um pouco sobre você, seus interesses ou objetivos…"
+                  maxlength="500"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- ── Termos ──────────────────────────────────── -->
+            <div class="form-section">
+              <span class="section-title">Termos e Preferências</span>
+
+              <div class="field" id="field-terms">
+                <div
+                  class="checkbox-group"
+                  style="flex-direction: column; gap: 8px"
+                >
+                  <label class="checkbox-option">
+                    <input type="checkbox" id="terms" name="terms" />
+                    Eu li e aceito os
+                    <a
+                      href="#"
+                      style="color: var(--accent); text-decoration: none"
+                      >Termos de Uso</a
+                    >
+                    e a
+                    <a
+                      href="#"
+                      style="color: var(--accent); text-decoration: none"
+                      >Política de Privacidade</a
+                    ><span class="required-star">*</span>
+                  </label>
+                  <label class="checkbox-option">
+                    <input type="checkbox" id="newsletter" name="newsletter" />
+                    Quero receber novidades e atualizações por e-mail
+                  </label>
+                </div>
+                <span class="field-error" id="err-terms"
+                  >&#9888; Você deve aceitar os termos para continuar.</span
+                >
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Criar conta &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer>
+      <p>
+        &copy; 2025 UserHub &middot; Todos os direitos reservados &middot;
+        <a href="#">Política de Privacidade</a>
+      </p>
+    </footer>
+
+    <!-- ── Toast ──────────────────────────────────────────── -->
+    <div id="toast" role="status" aria-live="polite">
+      &#10003; Cadastro realizado com sucesso!
+    </div>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
